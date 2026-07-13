@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Helmet Violation Dashboard</title>
+<meta http-equiv="refresh" content="5">
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white}
+header{background:#1e293b;padding:20px;text-align:center;font-size:24px}
+.container{display:flex;flex-wrap:wrap;justify-content:center}
+.card{background:#1e293b;margin:15px;padding:15px;border-radius:12px;width:300px}
+img{width:100%;border-radius:10px}
+.alert{color:red;font-weight:bold}
+.delete-btn{background:red;color:white;padding:5px 10px;text-decoration:none;border-radius:5px}
+</style>
+</head>
+<body>
+
+<header>🚔 HELMET VIOLATION DASHBOARD</header>
+
+<div style="text-align:center;margin:15px;">
+Total Violations: {{ violations|length }}
+</div>
+
+<div class="container">
+{% for v in violations %}
+<div class="card">
+<div class="alert">NO HELMET DETECTED</div>
+<img src="{{ url_for('static', filename='images/' + v.image_path) }}">
+<p>{{ v.timestamp }}</p>
+<a href="/delete/{{ v._id }}" class="delete-btn">Delete</a>
+</div>
+{% endfor %}
+</div>
+<!-- <div style="text-align: center;">
+<a href="https://610rltqn-3000.inc1.devtunnels.ms/">line crossing</a>
+</div> -->
+</body>
+</html>
